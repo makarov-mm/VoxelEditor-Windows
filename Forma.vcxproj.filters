@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files"><UniqueIdentifier>{8C547B39-7EFD-45F3-A36C-3BC454CF1B9C}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{24B69BAF-50B5-4264-91A7-76381DB7E09D}</UniqueIdentifier></Filter>
+    <Filter Include="Resources"><UniqueIdentifier>{E042B859-7EBE-4FFA-B5F4-D55434C29E65}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\App.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Studio.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Input.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Scene.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Files.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Vox.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Viewport.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Demo.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Checks.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClInclude Include="src\Studio.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Scene.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Viewport.h"><Filter>Header Files</Filter></ClInclude>
+    <ResourceCompile Include="Resources\Forma.rc"><Filter>Resources</Filter></ResourceCompile>
+    <Image Include="Resources\Forma.ico"><Filter>Resources</Filter></Image>
+    <None Include="Resources\app.manifest"><Filter>Resources</Filter></None>
+  </ItemGroup>
+</Project>
