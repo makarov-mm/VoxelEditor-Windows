@@ -1,49 +1,49 @@
-# Forma для Windows
+# Forma for Windows
 
-Forma — редактор воксельных моделей для Windows x64. На сетке 256 × 256 × 256 можно рисовать кистью, строить фигуры, выдавливать грани и раскладывать детали по слоям. При запуске открывается *Northern Lighthouse* — сцена из пяти слоёв. Её можно сразу редактировать или начать с пустой сцены через **File → New**.
+Forma is a voxel editor for Windows x64. Paint on a 256 × 256 × 256 grid, draw shapes, extrude faces, and organize a model into layers. The editor opens with *Northern Lighthouse*, a five-layer scene you can edit immediately. Choose **File → New** to start with an empty scene.
 
-![Окно Forma в Windows со сценой Northern Lighthouse, инструментами слева и инспектором слоёв справа](docs/forma-windows.png)
+![Forma on Windows showing Northern Lighthouse, with editing tools on the left and the layer inspector on the right](docs/forma-windows.png)
 
-## Сборка в Visual Studio 2026
+## Build in Visual Studio 2026
 
-Понадобятся **Visual Studio 2026** с рабочей нагрузкой **Desktop development with C++**, набор инструментов **MSVC v145** для x64 и **Windows SDK 10.0.26100.0**. Проект использует режим `/std:c++latest`, C++/WinRT, WinUI 3 и Direct3D 11. Версии зависимостей Windows App SDK закреплены в `packages.config`.
+Install **Visual Studio 2026** with the **Desktop development with C++** workload, the **MSVC v145** x64 tools, and **Windows SDK 10.0.26100.0**. Forma uses `/std:c++latest`, C++/WinRT, WinUI 3, and Direct3D 11. The Windows App SDK dependencies are pinned in `packages.config`.
 
-1. Откройте [Forma.sln](Forma.sln) в Visual Studio 2026.
-2. В обозревателе решений щёлкните правой кнопкой по решению и выберите **Restore NuGet Packages**. Для первого восстановления потребуется доступ к NuGet.org.
-3. Для отладки выберите **Debug | x64** и нажмите **F5**. Для оптимизированной сборки выберите **Release | x64** и нажмите **Ctrl+Shift+B**.
+1. Open [Forma.sln](Forma.sln) in Visual Studio 2026.
+2. In Solution Explorer, right-click the solution and choose **Restore NuGet Packages**. The first restore requires access to NuGet.org.
+3. To debug the editor, select **Debug | x64** and press **F5**. For an optimized build, select **Release | x64** and press **Ctrl+Shift+B**.
 
-Результат сборки находится в `bin\x64\Debug\` или `bin\x64\Release\`. Для запуска вне Visual Studio оставьте `Forma.exe` вместе с библиотеками и ресурсами из той же папки.
+The executable is in `bin\x64\Debug` or `bin\x64\Release`. To run Forma outside Visual Studio, keep `Forma.exe` together with the libraries and resources in its output directory.
 
-## Сборка и проверка из PowerShell
+## Build and test from PowerShell
 
-Сборка и самопроверка запускаются из корня репозитория.
+Run this command from the repository root.
 
 ```powershell
 .\build.ps1 -Test
 ```
 
-Скрипт восстановит зависимости, соберёт решение в конфигурации Release x64, скопирует библиотеки среды выполнения и запустит самопроверку редактора. Она открывает окно WinUI и проверяет отрисовку Direct3D, чтение и запись VXL и VOX, операции редактирования и экспорт. Отчёт и тестовые файлы появятся в `obj\checks\`. Для обычной сборки достаточно `.\build.ps1`.
+The script restores dependencies, builds the Release x64 solution, copies the runtime libraries, and starts the editor's self-test. The test opens a WinUI window and checks Direct3D rendering, VXL and VOX round trips, editing operations, and export. It writes its report and test files to `obj\checks`. To build the editor without running the test, use `.\build.ps1`.
 
-## Управление
+## Controls
 
-| Действие | Клавиши и мышь |
+| Action | Keyboard or mouse |
 | --- | --- |
-| Добавить, покрасить, стереть, взять цвет, выделить | V, B, E, I, S |
-| Линия, прямоугольник, параллелепипед | L, R, O |
-| Выдавливание, заливка | X, K |
-| Повернуть сцену, сдвинуть камеру | Перетаскивание правой кнопкой, Shift + перетаскивание |
-| Масштаб, поместить всю сцену в окно | Колесо мыши, F |
-| Изменить размер кисти | [ и ] |
-| Включить горизонтальный срез, изменить его высоту | Y, затем запятая или точка |
-| Скопировать, вырезать, вставить выделение | Ctrl+C, Ctrl+X, Ctrl+V |
-| Подтвердить или отменить вставку | Enter или щелчок, Esc |
-| Отменить, повторить | Ctrl+Z, Ctrl+Y |
-| Открыть, сохранить, сохранить как | Ctrl+O, Ctrl+S, Ctrl+Shift+S |
+| Add, paint, erase, sample a color, select | V, B, E, I, S |
+| Draw a line, rectangle, or box | L, R, O |
+| Extrude or flood fill | X, K |
+| Orbit or pan | Right-drag to orbit, Shift-drag to pan |
+| Zoom or fit the scene | Scroll to zoom, F to fit |
+| Change brush size | [ and ] |
+| Toggle a horizontal slice and adjust its height | Y to toggle, comma to lower, period to raise |
+| Copy, cut, or paste a selection | Ctrl+C, Ctrl+X, Ctrl+V |
+| Confirm or cancel placement | Enter or click to place, Esc to cancel |
+| Undo or redo | Ctrl+Z, Ctrl+Y |
+| Open, save, or save as | Ctrl+O, Ctrl+S, Ctrl+Shift+S |
 
-## Форматы и примеры
+## File formats and examples
 
-- **VXL** сохраняет редактируемый проект со слоями, палитрой и активным слоем. В [Keeper’s Cottage](Media/Keepers-Cottage.vxl) удобно попробовать горизонтальный срез на высоте Y = 4.
-- **VOX** используется для обмена с MagicaVoxel. Редактор читает версии 150 и 200 и экспортирует версию 150. [Desert Bloom](Media/Desert-Bloom.vox) можно открыть через **File → Open**.
-- **PNG** сохраняет изображение с текущей камеры и учитывает горизонтальный срез. **OBJ + MTL** сохраняет геометрию видимых слоёв и материалы. Оба варианта доступны в меню **File**.
+- **VXL** stores an editable project, including its layers, palette, and active layer. Open [Keeper's Cottage](Media/Keepers-Cottage.vxl) and set the horizontal slice to Y = 4 to see inside.
+- **VOX** exchanges models with MagicaVoxel. Forma reads versions 150 and 200 and writes version 150. Try opening [Desert Bloom](Media/Desert-Bloom.vox) with **File → Open**.
+- **PNG** captures the current camera view, including the active slice. **OBJ + MTL** exports visible layers as a mesh with materials. Both export options are in the **File** menu.
 
-Исходный код редактора распространяется по [лицензии MIT](LICENSE).
+Forma's source code is available under the [MIT License](LICENSE).
