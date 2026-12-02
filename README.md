@@ -1,5 +1,16 @@
 # Forma for Windows
 
+[![license MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=white)
+![WinUI 3](https://img.shields.io/badge/WinUI-3-0078D6)
+![Direct3D 11](https://img.shields.io/badge/Direct3D-11-107C10)
+![Windows](https://img.shields.io/badge/Windows-0078D6)
+
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/makarov-mm?style=flat&logo=github)](https://github.com/sponsors/makarov-mm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/makarov-mm/)
+[![Threads](https://img.shields.io/badge/Threads-000000?logo=threads&logoColor=white)](https://www.threads.net/@m.m.makarov)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/m.m.makarov/)
+
 Forma is a voxel editor for Windows x64. Paint on a 256 × 256 × 256 grid, draw shapes, extrude faces, and organize a model into layers. The editor opens with *Northern Lighthouse*, a five-layer scene you can edit immediately. Choose **File → New** to start with an empty scene.
 
 ![Forma on Windows showing Northern Lighthouse, with editing tools on the left and the layer inspector on the right](docs/forma-windows.png)
